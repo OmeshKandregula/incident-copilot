@@ -1,0 +1,261 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incident Copilot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-slate-950 min-h-screen font-sans text-slate-200" style="font-family: 'Inter', sans-serif;">
+    
+    <!-- Header -->
+    <header class="border-b border-slate-800/60 bg-slate-950/80 backdrop-blur-sm sticky top-0 z-50">
+        <div class="max-w-screen-2xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-gradient-to-br from-violet-500 to-indigo-600 rounded-lg flex items-center justify-center">
+                    <iconify-icon icon="solar:shield-warning-linear" class="text-white text-lg" style="stroke-width: 1.5;"></iconify-icon>
+                </div>
+                <span class="text-lg font-semibold tracking-tight text-white">Incident Copilot</span>
+                <span class="text-xs font-medium px-2 py-0.5 bg-violet-500/20 text-violet-400 rounded-full ml-2">AI-Assisted</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2 text-sm text-slate-400">
+                    <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+                    <span>On-Call: Omesh Kandregula</span>
+                </div>
+                <div class="w-8 h-8 bg-slate-800 rounded-full flex items-center justify-center text-sm font-medium text-slate-300">SC</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-screen-2xl mx-auto px-6 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
+            <!-- Left Panel - Incident Signals -->
+            <div class="space-y-5">
+                <div class="flex items-center gap-2 mb-6">
+                    <iconify-icon icon="solar:document-text-linear" class="text-slate-400 text-xl" style="stroke-width: 1.5;"></iconify-icon>
+                    <h2 class="text-lg font-semibold tracking-tight text-white">Incident Signals</h2>
+                </div>
+
+                <!-- Support Tickets -->
+                <div class="bg-slate-900/50 border border-slate-800/60 rounded-xl p-4">
+                    <label class="flex items-center gap-2 text-sm font-medium text-slate-300 mb-3">
+                        <iconify-icon icon="solar:ticket-linear" class="text-amber-400" style="stroke-width: 1.5;"></iconify-icon>
+                        Support Tickets
+                    </label>
+                    <textarea id="tickets" class="w-full h-28 bg-slate-800/50 border border-slate-700/50 rounded-lg px-4 py-3 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500/40 focus:border-violet-500/50 resize-none transition-all" placeholder="Paste support ticket content here..."></textarea>
+                </div>
+
+                <!-- System Logs -->
+                <div class="bg-slate-900/50 border border-slate-800/60 rounded-xl p-4">
+                    <label class="flex items-center gap-2 text-sm font-medium text-slate-300 mb-3">
+                        <iconify-icon icon="solar:code-square-linear" class="text-cyan-400" style="stroke-width: 1.5;"></iconify-icon>
+                        System Logs
+                    </label>
+                    <textarea id="logs" class="w-full h-32 bg-slate-800/50 border border-slate-700/50 rounded-lg px-4 py-3 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500/40 focus:border-violet-500/50 resize-none transition-all" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.6;" placeholder="Paste system logs here..."></textarea>
+                </div>
+
+                <!-- Monitoring Alerts -->
+                <div class="bg-slate-900/50 border border-slate-800/60 rounded-xl p-4">
+                    <label class="flex items-center gap-2 text-sm font-medium text-slate-300 mb-3">
+                        <iconify-icon icon="solar:graph-up-linear" class="text-rose-400" style="stroke-width: 1.5;"></iconify-icon>
+                        Monitoring Alerts
+                    </label>
+                    <textarea id="alerts" class="w-full h-28 bg-slate-800/50 border border-slate-700/50 rounded-lg px-4 py-3 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500/40 focus:border-violet-500/50 resize-none transition-all" placeholder="Paste monitoring alerts here..."></textarea>
+                </div>
+
+                <!-- Deployment Notes -->
+                <div class="bg-slate-900/50 border border-slate-800/60 rounded-xl p-4">
+                    <label class="flex items-center gap-2 text-sm font-medium text-slate-300 mb-3">
+                        <iconify-icon icon="solar:rocket-linear" class="text-emerald-400" style="stroke-width: 1.5;"></iconify-icon>
+                        Deployment Notes
+                    </label>
+                    <textarea id="deploy" class="w-full h-24 bg-slate-800/50 border border-slate-700/50 rounded-lg px-4 py-3 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500/40 focus:border-violet-500/50 resize-none transition-all" placeholder="Recent deployment information..."></textarea>
+                </div>
+
+                <!-- Analyze Button -->
+
+                <button id="demoBtn"
+                class="w-full mb-3 bg-slate-800 hover:bg-slate-700 text-slate-200 py-2 rounded-lg">
+                Load Demo Incident
+                </button>
+
+                <button id="analyzeBtn" class="w-full bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-medium py-3.5 px-6 rounded-xl transition-all duration-200 flex items-center justify-center gap-2 shadow-lg shadow-violet-500/20 hover:shadow-violet-500/30 hover:scale-[1.02] active:scale-[0.98]">
+                    <iconify-icon icon="solar:magic-stick-3-linear" class="text-lg" style="stroke-width: 1.5;"></iconify-icon>
+                    Analyze Incident
+                </button>
+            </div>
+
+            <!-- Right Panel - AI Triage Report -->
+            <div class="space-y-5">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-2">
+                        <iconify-icon icon="solar:cpu-bolt-linear" class="text-slate-400 text-xl" style="stroke-width: 1.5;"></iconify-icon>
+                        <h2 class="text-lg font-semibold tracking-tight text-white">AI Triage Report</h2>
+                    </div>
+                    <span class="text-xs text-slate-500">Generated 2 mins ago</span>
+                </div>
+
+                <div class="bg-indigo-500/10 border border-indigo-500/30 rounded-xl p-5">
+                  <div class="text-xs uppercase text-indigo-400 font-semibold mb-2">
+                    Incident Summary
+                  </div>
+                  <p id="summaryText" class="text-sm text-slate-200"></p>
+                </div>
+
+
+
+                <!-- Classification & Severity -->
+                <div class="grid grid-cols-4 gap-4">
+                    <div class="bg-slate-900/50 border border-slate-800/60 rounded-xl p-4">
+                        <span class="text-xs font-medium text-slate-500 uppercase tracking-wide">Classification</span>
+                        <div class="mt-2 flex items-center gap-2">
+                            <span class="w-2 h-2 bg-rose-500 rounded-full"></span>
+                            <span id="classification" class="text-sm font-medium text-white"></span>
+                        </div>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800/60 rounded-xl p-4">
+                        <span class="text-xs font-medium text-slate-500 uppercase tracking-wide">Severity</span>
+                        <div class="mt-2">
+                            <span id="severity" class="inline-flex items-center px-2.5 py-1 rounded-lg text-sm font-semibold bg-rose-500/20 text-rose-400 border border-rose-500/30"></span>
+                        </div>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800/60 rounded-xl p-4">
+                        <span class="text-xs font-medium text-slate-500 uppercase tracking-wide">Confidence</span>
+                        <div class="mt-2 flex items-center gap-2">
+                            <div class="flex-1 h-2 bg-slate-700 rounded-full overflow-hidden">
+                              <div id="confidenceBar"
+                                   class="h-full bg-gradient-to-r from-emerald-500 to-emerald-400 rounded-full"
+                                   style="width:0%">
+                              </div>
+                            </div>
+
+                            <span id="confidenceValue" class="text-sm font-medium text-emerald-400">
+                              0%
+                            </span>
+
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900/50 border border-slate-800/60 rounded-xl p-4">
+                      <span class="text-xs font-medium text-slate-500 uppercase">
+                        Severity Score
+                      </span>
+                      <div id="severityScore" class="text-lg font-semibold text-orange-400"></div>
+                    </div>
+
+                    
+                </div>
+
+                <!-- Signals Detected -->
+                <div class="bg-slate-900/50 border border-slate-800/60 rounded-xl p-5">
+                    <div class="flex items-center gap-2 mb-4">
+                        <iconify-icon icon="solar:radar-2-linear" class="text-amber-400" style="stroke-width: 1.5;"></iconify-icon>
+                        <h3 class="text-sm font-semibold text-white">Signals Detected</h3>
+                    </div>
+                    <ul id="signalsList" class="space-y-2.5"></ul>
+                </div>
+
+                <!-- Root Cause -->
+                <div class="bg-slate-900/50 border border-slate-800/60 rounded-xl p-5">
+                    <div class="flex items-center gap-2 mb-4">
+                        <iconify-icon icon="solar:bug-linear" class="text-rose-400" style="stroke-width: 1.5;"></iconify-icon>
+                        <h3 class="text-sm font-semibold text-white">Possible Root Cause</h3>
+                    </div>
+                    <p id="rootCauseText" class="text-sm text-slate-300 leading-relaxed">
+                        The deployment <span class="px-1.5 py-0.5 bg-slate-800 rounded text-violet-400 font-mono text-xs">v2.14.0</span> 
+                    </p>
+                </div>
+
+                <!-- Immediate Action -->
+                <div class="bg-gradient-to-r from-rose-500/10 to-orange-500/10 border border-rose-500/30 rounded-xl p-5">
+                    <div class="flex items-center gap-2 mb-4">
+                        <iconify-icon icon="solar:bolt-linear" class="text-rose-400" style="stroke-width: 1.5;"></iconify-icon>
+                        <h3 class="text-sm font-semibold text-white">Recommended Immediate Action</h3>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <p class="text-sm text-slate-200 font-medium">
+                            Rollback payment-service to <span class="px-1.5 py-0.5 bg-slate-800/80 rounded text-emerald-400 font-mono text-xs">v2.13.2</span>
+                        </p>
+                        <button class="px-4 py-2 bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-400 text-sm font-medium rounded-lg transition-colors flex items-center gap-2">
+                            <iconify-icon icon="solar:rewind-back-linear" style="stroke-width: 1.5;"></iconify-icon>
+                            Execute Rollback
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Investigation Runbook -->
+                <div class="bg-slate-900/50 border border-slate-800/60 rounded-xl p-5">
+                    <div class="flex items-center gap-2 mb-4">
+                        <iconify-icon icon="solar:clipboard-list-linear" class="text-cyan-400" style="stroke-width: 1.5;"></iconify-icon>
+                        <h3 class="text-sm font-semibold text-white">Investigation Runbook</h3>
+                    </div>
+                    <ol id="runbookList" class="space-y-3"></ol>
+                </div>
+
+                <!-- Incident Timeline -->
+                <div class="bg-slate-900/50 border border-slate-800/60 rounded-xl p-5">
+                    <div class="flex items-center gap-2 mb-4">
+                        <iconify-icon icon="solar:clock-circle-linear" class="text-indigo-400" style="stroke-width: 1.5;"></iconify-icon>
+                        <h3 class="text-sm font-semibold text-white">Incident Timeline</h3>
+                    </div>
+
+                    <div id="timelineList" class="space-y-2 text-sm text-slate-300"></div>
+
+                    <div class="relative pl-4 border-l-2 border-slate-700 space-y-4">
+                        <div class="relative">
+                            <div class="absolute -left-[21px] w-3 h-3 bg-slate-700 border-2 border-slate-600 rounded-full"></div>
+                            <div class="pl-4">
+                                <span class="text-xs font-mono text-slate-500">13:45 UTC</span>
+                                <p class="text-sm text-slate-300 mt-0.5">Deployment #2847 (payment-service v2.14.0) completed</p>
+                            </div>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute -left-[21px] w-3 h-3 bg-amber-500 border-2 border-amber-400 rounded-full"></div>
+                            <div class="pl-4">
+                                <span class="text-xs font-mono text-slate-500">14:22 UTC</span>
+                                <p class="text-sm text-slate-300 mt-0.5">First connection timeout errors logged</p>
+                            </div>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute -left-[21px] w-3 h-3 bg-rose-500 border-2 border-rose-400 rounded-full"></div>
+                            <div class="pl-4">
+                                <span class="text-xs font-mono text-slate-500">14:23 UTC</span>
+                                <p class="text-sm text-slate-300 mt-0.5">Circuit breaker opened, first customer ticket received</p>
+                            </div>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute -left-[21px] w-3 h-3 bg-rose-500 border-2 border-rose-400 rounded-full animate-pulse"></div>
+                            <div class="pl-4">
+                                <span class="text-xs font-mono text-slate-500">14:52 UTC</span>
+                                <p class="text-sm text-slate-300 mt-0.5">Incident escalated to SEV-1, AI triage initiated</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900/50 border border-slate-800/60 rounded-xl p-5">
+                  <h3 class="text-sm font-semibold text-white mb-2">Similar Incident</h3>
+                  <p id="similarIncident" class="text-sm text-slate-400"></p>
+                </div>
+
+
+                <!-- Reasoning -->
+                <div class="bg-slate-900/50 border border-slate-800/60 rounded-xl p-5">
+                    <div class="flex items-center gap-2 mb-4">
+                        <iconify-icon icon="solar:chat-square-code-linear" class="text-violet-400" style="stroke-width: 1.5;"></iconify-icon>
+                        <h3 class="text-sm font-semibold text-white">AI Reasoning</h3>
+                    </div>
+                    <p id="reasoning" class="text-sm text-slate-400 leading-relaxed"></p>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+<script src="scripts.js"></script>
+  
+
+</body></html>

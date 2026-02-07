@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Payment retry loop",
+    "summary": "Duplicate charges caused by retry logic misconfiguration",
+    "resolution": "Disabled retry logic and deployed idempotency fix"
+  },
+  {
+    "title": "Authentication DB exhaustion",
+    "summary": "Login failures caused by connection pool saturation",
+    "resolution": "Scaled DB connections and restarted auth service"
+  },
+  {
+    "title": "Webhook backlog incident",
+    "summary": "Queue buildup delayed webhook delivery",
+    "resolution": "Scaled worker pool and drained queue"
+  }
+]
